@@ -47,6 +47,7 @@ function redactEmails(text: string): string {
   let at = text.indexOf("@");
   if (at === -1) return text;
   const parts: string[] = [];
+  const length = text.length;
   let cursor = 0; // start of the not-yet-copied region
   while (at !== -1) {
     // Local part: maximal [A-Za-z0-9._%+-] run ending at the "@",
@@ -71,7 +72,7 @@ function redactEmails(text: string): string {
     if (start < at) {
       // Domain run: maximal [A-Za-z0-9.-] after the "@".
       let runEnd = at + 1;
-      while (runEnd < text.length) {
+      while (runEnd < length) {
         const code = text.charCodeAt(runEnd);
         if (isAlnum(code) || code === 46 || code === 45) runEnd++;
         else break;
